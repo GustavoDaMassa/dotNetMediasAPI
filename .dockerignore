@@ -1,0 +1,9 @@
+**/bin/
+**/obj/
+**/.vs/
+**/.vscode/
+**/MediasAPI.Tests/
+*.user
+*.suo
+Dockerfile
+docker-compose.yml
