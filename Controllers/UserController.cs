@@ -1,0 +1,94 @@
+using Microsoft.AspNetCore.Authorization;
+using AutoMapper;
+using MediasAPI.Dtos;
+using MediasAPI.Models;
+using MediasAPI.Services.Interfaces;
+using Microsoft.AspNetCore.Mvc;
+
+namespace MediasAPI.Controllers
+{
+    [ApiController]
+    [Route("api/users")]
+    [Authorize]
+    public class UserController : ControllerBase
+    {
+        private readonly IUserService _userService;
+        private readonly IMapper _mapper;
+
+        public UserController(IUserService userService, IMapper mapper)
+        {
+            _userService = userService;
+            _mapper = mapper;
+        }
+
+        /// Listar usuários (Admin necessário)
+    [HttpGet("list")]
+        public async Task<ActionResult<IEnumerable<UserDTO>>> ShowUsers()
+        {
+            try
+            {
+                Console.WriteLine("Controller");
+                var users = await _userService.ListUsers();
+                var usersDto = _mapper.Map<IEnumerable<UserDTO>>(users);
+                return Ok(usersDto);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.ToString());
+                throw;
+            }
+        }
+
+        /// Cadastrar usuário
+        [AllowAnonymous]
+        [HttpPost("create")]
+        public async Task<ActionResult<UserDTO>> CreateUser([FromBody] LogOnDTO dto)
+        {
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+
+            var user = await _userService.Create(dto);
+            var userDto = _mapper.Map<UserDTO>(user);
+            return Ok(userDto);
+        }
+
+        /// Atualizar nome
+    [HttpPatch("update/name/{id}")]
+        public async Task<ActionResult<UserDTO>> UpdateName(long id, [FromBody] StringRequestDTO nameDto)
+        {
+            var updatedUser = await _userService.UpdateName(id, nameDto);
+            var userDto = _mapper.Map<UserDTO>(updatedUser);
+            return Ok(userDto);
+        }
+
+        /// Atualizar email
+    [HttpPatch("update/email/{id}")]
+        public async Task<ActionResult<UserDTO>> UpdateEmail(long id, [FromBody] EmailUpdateDTO emailDto)
+        {
+            var updatedUser = await _userService.UpdateEmail(id, emailDto);
+            var userDto = _mapper.Map<UserDTO>(updatedUser);
+            return Ok(userDto);
+        }
+
+        /// Deletar usuário
+    [HttpDelete("delete/{id}")]
+        public async Task<ActionResult<UserDTO>> DeleteUser(long id)
+        {
+            var deletedUser = await _userService.DeleteUser(id);
+            var userDto = _mapper.Map<UserDTO>(deletedUser);
+            return Ok(userDto);
+        }
+
+        /// Buscar por email
+    [HttpGet("find/{email}")]
+        public async Task<ActionResult<UserDTO>> FindUser(string email)
+        {
+            var user = await _userService.FindUserByEmail(email);
+            if (user == null)
+                return NotFound();
+
+            var userDto = _mapper.Map<UserDTO>(user);
+            return Ok(userDto);
+        }
+    }
+}
