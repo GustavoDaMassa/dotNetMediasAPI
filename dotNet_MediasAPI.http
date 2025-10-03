@@ -1,0 +1,203 @@
+@api_host = http://localhost:5205
+
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyIiwiZW1haWwiOiJndXN0YXZvaEBlbWFpbC5jb20iLCJqdGkiOiIxMGFiMjk4OC1jNTAxLTRjMmEtYjBkZi1iOGE3NzM2NzY5NDkiLCJleHAiOjE3NTk1MTEwMTYsImlzcyI6Ik1lZGlhc0FQSSIsImF1ZCI6Ik1lZGlhc0FQSVVzZXJzIn0.ZQfPqlG1dQ37meABt_xAfb_UNt6uk03EmN5LKUFZbpI
+###
+# =================================================================
+# AUTHENTICATION - Execute na ordem
+# =================================================================
+
+###
+# 1. Registrar novo usuário (execute uma vez para criar o usuário)
+# @name register
+POST {{api_host}}/api/users/create
+Content-Type: application/json
+
+{
+  "name": "Gustavo",
+  "email": "gustavoh@email.com",
+  "password": "password123"
+}
+
+###
+# 2. Login para obter token (execute após o registro)
+
+POST {{api_host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "name": "Gustavo",
+  "email": "gustavoh@email.com",
+  "password": "password123"
+}
+
+
+###
+# =================================================================
+# UserController
+# =================================================================
+
+###
+# Listar todos os usuários (geralmente uma rota de admin, pode precisar de auth)
+GET {{api_host}}/api/users/list
+Accept: application/json
+Authorization: Bearer {{token}}
+
+###
+# Atualizar nome do usuário
+PATCH {{api_host}}/api/users/update/name/1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "string": "Novo Nome"
+}
+
+###
+# Atualizar email do usuário
+PATCH {{api_host}}/api/users/update/email/1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "email": "novo@email.com"
+}
+
+###
+# Deletar usuário
+DELETE {{api_host}}/api/users/delete/1
+Authorization: Bearer {{token}}
+
+###
+# Encontrar usuário por email (pode ou não ser protegida)
+GET {{api_host}}/api/users/find/exemplo@email.com
+Accept: application/json
+Authorization: Bearer {{token}}
+
+
+###
+# =================================================================
+# CourseController
+# =================================================================
+
+###
+# Criar curso para um usuário
+POST {{api_host}}/api/users/1/courses/create
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Matemática",
+  "averageMethod": "(A+B)/2",
+  "cutOffGrade": 6.0
+}
+
+###
+# Listar cursos de um usuário
+GET {{api_host}}/api/users/1/courses/list
+Accept: application/json
+Authorization: Bearer {{token}}
+
+###
+# Atualizar nome do curso
+PATCH {{api_host}}/api/users/1/courses/update/name/2
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "string": "Novo Nome do Curso"
+}
+
+###
+# Atualizar método de cálculo do curso
+PATCH {{api_host}}/api/users/1/courses/update/method/2
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "string": "(A+B+C)/3"
+}
+
+###
+# Atualizar nota de corte do curso
+PATCH {{api_host}}/api/users/1/courses/update/cutoffgrade/2
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "value": 7.0
+}
+
+###
+# Deletar curso
+DELETE {{api_host}}/api/users/1/courses/delete/2
+Authorization: Bearer {{token}}
+
+###
+# Listar projeções de um curso
+GET {{api_host}}/api/users/1/courses/projections/list
+Accept: application/json
+Authorization: Bearer {{token}}
+
+
+###
+# =================================================================
+# ProjectionController
+# =================================================================
+
+###
+# Criar projeção para um curso
+POST {{api_host}}/api/courses/2/projections/create
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "string": "Projeção 1"
+}
+
+###
+# Listar projeções de um curso
+GET {{api_host}}/api/courses/2/projections/list
+Accept: application/json
+Authorization: Bearer {{token}}
+
+###
+# Atualizar nome da projeção
+PATCH {{api_host}}/api/courses/2/projections/update/name/3
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "string": "Novo Nome da Projeção"
+}
+
+###
+# Deletar projeção
+DELETE {{api_host}}/api/courses/2/projections/delete/3
+Authorization: Bearer {{token}}
+
+###
+# Deletar todas as projeções de um curso
+DELETE {{api_host}}/api/courses/2/projections/delete/all
+Authorization: Bearer {{token}}
+
+
+###
+# =================================================================
+# AssessmentController
+# =================================================================
+
+###
+# Atualizar nota de uma avaliação
+PATCH {{api_host}}/api/projections/3/assessment/update/grade/4
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "value": 8.5
+}
+
+###
+# Listar avaliações de uma projeção
+GET {{api_host}}/api/projections/3/assessment/list
+Accept: application/json
+Authorization: Bearer {{token}}
