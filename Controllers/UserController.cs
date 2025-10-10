@@ -4,6 +4,7 @@ using MediasAPI.Dtos;
 using MediasAPI.Models;
 using MediasAPI.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 
 namespace MediasAPI.Controllers
 {
@@ -56,6 +57,12 @@ namespace MediasAPI.Controllers
     [HttpPatch("update/name/{id}")]
         public async Task<ActionResult<UserDTO>> UpdateName(long id, [FromBody] StringRequestDTO nameDto)
         {
+            var userIdFromToken = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (userIdFromToken != id.ToString())
+            {
+                return Forbid("Você não tem permissão para modificar outro usuário.");
+            }
+
             var updatedUser = await _userService.UpdateName(id, nameDto);
             var userDto = _mapper.Map<UserDTO>(updatedUser);
             return Ok(userDto);
@@ -65,6 +72,12 @@ namespace MediasAPI.Controllers
     [HttpPatch("update/email/{id}")]
         public async Task<ActionResult<UserDTO>> UpdateEmail(long id, [FromBody] EmailUpdateDTO emailDto)
         {
+            var userIdFromToken = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (userIdFromToken != id.ToString())
+            {
+                return Forbid("Você não tem permissão para modificar outro usuário.");
+            }
+
             var updatedUser = await _userService.UpdateEmail(id, emailDto);
             var userDto = _mapper.Map<UserDTO>(updatedUser);
             return Ok(userDto);
@@ -74,6 +87,12 @@ namespace MediasAPI.Controllers
     [HttpDelete("delete/{id}")]
         public async Task<ActionResult<UserDTO>> DeleteUser(long id)
         {
+            var userIdFromToken = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (userIdFromToken != id.ToString())
+            {
+                return Forbid("Você não tem permissão para deletar outro usuário.");
+            }
+
             var deletedUser = await _userService.DeleteUser(id);
             var userDto = _mapper.Map<UserDTO>(deletedUser);
             return Ok(userDto);

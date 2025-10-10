@@ -3,6 +3,7 @@ using AutoMapper;
 using MediasAPI.Dtos;
 using MediasAPI.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 
 namespace MediasAPI.Controllers
 {
@@ -20,10 +21,17 @@ namespace MediasAPI.Controllers
             _courseService = courseService;
         }
 
+        private bool IsUserAuthorized(long userId)
+        {
+            var userIdFromToken = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            return userIdFromToken == userId.ToString();
+        }
+
         /// Criar curso
         [HttpPost("create")]
         public async Task<ActionResult<CourseDTO>> CreateCourse(long userId, [FromBody] RequestCourseDTO dto)
         {
+            if (!IsUserAuthorized(userId)) return Forbid("Você não tem permissão para criar cursos para outro usuário.");
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
 
@@ -36,6 +44,8 @@ namespace MediasAPI.Controllers
     [HttpGet("list")]
         public async Task<ActionResult<IEnumerable<CourseDTO>>> ShowCourses(long userId)
         {
+            if (!IsUserAuthorized(userId)) return Forbid("Você não tem permissão para listar os cursos de outro usuário.");
+
             var courses = await _courseService.ListCourses(userId);
             var response = _mapper.Map<IEnumerable<CourseDTO>>(courses);
             return Ok(response);
@@ -45,6 +55,7 @@ namespace MediasAPI.Controllers
     [HttpPatch("update/name/{id}")]
         public async Task<ActionResult<CourseDTO>> UpdateCourseName(long userId, long id, [FromBody] StringRequestDTO dto)
         {
+            if (!IsUserAuthorized(userId)) return Forbid("Você não tem permissão para modificar os cursos de outro usuário.");
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
 
@@ -56,6 +67,7 @@ namespace MediasAPI.Controllers
     [HttpPatch("update/method/{id}")]
         public async Task<ActionResult<CourseDTO>> UpdateCourseMethod(long userId, long id, [FromBody] StringRequestDTO dto)
         {
+            if (!IsUserAuthorized(userId)) return Forbid("Você não tem permissão para modificar os cursos de outro usuário.");
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
 
@@ -67,6 +79,7 @@ namespace MediasAPI.Controllers
     [HttpPatch("update/cutoffgrade/{id}")]
         public async Task<ActionResult<CourseDTO>> UpdateCourseCutOffGrade(long userId, long id, [FromBody] DoubleRequestDTO dto)
         {
+            if (!IsUserAuthorized(userId)) return Forbid("Você não tem permissão para modificar os cursos de outro usuário.");
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
 
@@ -78,6 +91,8 @@ namespace MediasAPI.Controllers
     [HttpDelete("delete/{id}")]
         public async Task<ActionResult<CourseDTO>> DeleteCourse(long userId, long id)
         {
+            if (!IsUserAuthorized(userId)) return Forbid("Você não tem permissão para deletar os cursos de outro usuário.");
+
             var deletedCourse = await _courseService.DeleteCourse(userId, id);
             return Ok(_mapper.Map<CourseDTO>(deletedCourse));
         }
