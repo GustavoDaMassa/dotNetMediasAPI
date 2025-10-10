@@ -41,9 +41,7 @@ namespace MediasAPI.Controllers
         }
 
         /// <summary>
-        /// Inserir nota
-        /// Posta a nota adquirida. Automaticamente a média final é calculada juntamente com
-        /// o quanto de pontuação ainda falta em cada avaliação ainda não realizada para atingir a nota de corte.
+        /// Submits a grade for a specific assessment. This automatically recalculates the final grade for the projection and the required grades for all other ungraded assessments.
         /// </summary>
         [HttpPatch("update/grade/{id}")]
         public async Task<ActionResult<AssessmentDTO>> InsertGrade(long projectionId, long id, [FromBody] DoubleRequestDTO gradeDto)
@@ -57,8 +55,7 @@ namespace MediasAPI.Controllers
         }
 
         /// <summary>
-        /// Listar avaliações
-        /// Lista todas as avaliações de uma projeção.
+        /// Lists all assessments within a projection.
         /// </summary>
         [HttpGet("list")]
         public async Task<ActionResult<List<AssessmentDTO>>> ShowAssessment(long projectionId)

@@ -27,7 +27,9 @@ namespace MediasAPI.Controllers
             return userIdFromToken == userId.ToString();
         }
 
-        /// Criar curso
+        /// <summary>
+        /// Creates a new course for a specific user.
+        /// </summary>
         [HttpPost("create")]
         public async Task<ActionResult<CourseDTO>> CreateCourse(long userId, [FromBody] RequestCourseDTO dto)
         {
@@ -40,8 +42,10 @@ namespace MediasAPI.Controllers
             return CreatedAtAction(nameof(ShowCourses), new { userId }, response);
         }
 
-        /// Listar cursos de um usuário
-    [HttpGet("list")]
+        /// <summary>
+        /// Lists all courses for a specific user.
+        /// </summary>
+        [HttpGet("list")]
         public async Task<ActionResult<IEnumerable<CourseDTO>>> ShowCourses(long userId)
         {
             if (!IsUserAuthorized(userId)) return Forbid("Você não tem permissão para listar os cursos de outro usuário.");
@@ -51,8 +55,10 @@ namespace MediasAPI.Controllers
             return Ok(response);
         }
 
-        /// Atualizar nome do curso
-    [HttpPatch("update/name/{id}")]
+        /// <summary>
+        /// Updates the name of a course.
+        /// </summary>
+        [HttpPatch("update/name/{id}")]
         public async Task<ActionResult<CourseDTO>> UpdateCourseName(long userId, long id, [FromBody] StringRequestDTO dto)
         {
             if (!IsUserAuthorized(userId)) return Forbid("Você não tem permissão para modificar os cursos de outro usuário.");
@@ -63,8 +69,10 @@ namespace MediasAPI.Controllers
             return Ok(_mapper.Map<CourseDTO>(updatedCourse));
         }
 
-        /// Alterar método de cálculo
-    [HttpPatch("update/method/{id}")]
+        /// <summary>
+        /// Updates the average calculation method for a course. Warning: This will delete all existing projections for the course.
+        /// </summary>
+        [HttpPatch("update/method/{id}")]
         public async Task<ActionResult<CourseDTO>> UpdateCourseMethod(long userId, long id, [FromBody] StringRequestDTO dto)
         {
             if (!IsUserAuthorized(userId)) return Forbid("Você não tem permissão para modificar os cursos de outro usuário.");
@@ -75,8 +83,10 @@ namespace MediasAPI.Controllers
             return Ok(_mapper.Map<CourseDTO>(updatedCourse));
         }
 
-        /// Alterar nota de corte
-    [HttpPatch("update/cutoffgrade/{id}")]
+        /// <summary>
+        /// Updates the cut-off grade for a course.
+        /// </summary>
+        [HttpPatch("update/cutoffgrade/{id}")]
         public async Task<ActionResult<CourseDTO>> UpdateCourseCutOffGrade(long userId, long id, [FromBody] DoubleRequestDTO dto)
         {
             if (!IsUserAuthorized(userId)) return Forbid("Você não tem permissão para modificar os cursos de outro usuário.");
@@ -87,8 +97,10 @@ namespace MediasAPI.Controllers
             return Ok(_mapper.Map<CourseDTO>(updatedCourse));
         }
 
-        /// Deletar curso
-    [HttpDelete("delete/{id}")]
+        /// <summary>
+        /// Deletes a course.
+        /// </summary>
+        [HttpDelete("delete/{id}")]
         public async Task<ActionResult<CourseDTO>> DeleteCourse(long userId, long id)
         {
             if (!IsUserAuthorized(userId)) return Forbid("Você não tem permissão para deletar os cursos de outro usuário.");

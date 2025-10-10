@@ -22,8 +22,10 @@ namespace MediasAPI.Controllers
             _mapper = mapper;
         }
 
-        /// Listar usuários (Admin necessário)
-    [HttpGet("list")]
+        /// <summary>
+        /// Lists all users. (Requires admin privileges in a production environment)
+        /// </summary>
+        [HttpGet("list")]
         public async Task<ActionResult<IEnumerable<UserDTO>>> ShowUsers()
         {
             try
@@ -40,7 +42,9 @@ namespace MediasAPI.Controllers
             }
         }
 
-        /// Cadastrar usuário
+        /// <summary>
+        /// Registers a new user.
+        /// </summary>
         [AllowAnonymous]
         [HttpPost("create")]
         public async Task<ActionResult<UserDTO>> CreateUser([FromBody] LogOnDTO dto)
@@ -53,8 +57,10 @@ namespace MediasAPI.Controllers
             return Ok(userDto);
         }
 
-        /// Atualizar nome
-    [HttpPatch("update/name/{id}")]
+        /// <summary>
+        /// Updates a user's name.
+        /// </summary>
+        [HttpPatch("update/name/{id}")]
         public async Task<ActionResult<UserDTO>> UpdateName(long id, [FromBody] StringRequestDTO nameDto)
         {
             var userIdFromToken = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
@@ -68,8 +74,10 @@ namespace MediasAPI.Controllers
             return Ok(userDto);
         }
 
-        /// Atualizar email
-    [HttpPatch("update/email/{id}")]
+        /// <summary>
+        /// Updates a user's email.
+        /// </summary>
+        [HttpPatch("update/email/{id}")]
         public async Task<ActionResult<UserDTO>> UpdateEmail(long id, [FromBody] EmailUpdateDTO emailDto)
         {
             var userIdFromToken = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
@@ -83,8 +91,10 @@ namespace MediasAPI.Controllers
             return Ok(userDto);
         }
 
-        /// Deletar usuário
-    [HttpDelete("delete/{id}")]
+        /// <summary>
+        /// Deletes a user.
+        /// </summary>
+        [HttpDelete("delete/{id}")]
         public async Task<ActionResult<UserDTO>> DeleteUser(long id)
         {
             var userIdFromToken = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
@@ -98,8 +108,10 @@ namespace MediasAPI.Controllers
             return Ok(userDto);
         }
 
-        /// Buscar por email
-    [HttpGet("find/{email}")]
+        /// <summary>
+        /// Finds a user by their email address.
+        /// </summary>
+        [HttpGet("find/{email}")]
         public async Task<ActionResult<UserDTO>> FindUser(string email)
         {
             var user = await _userService.FindUserByEmail(email);

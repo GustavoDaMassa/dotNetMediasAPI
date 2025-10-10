@@ -26,6 +26,9 @@ namespace MediasAPI.Controllers
             _configuration = configuration;
         }
 
+        /// <summary>
+        /// Logs in a user and returns a JWT token.
+        /// </summary>
         [HttpPost("login")]
         public async Task<IActionResult> Login([FromBody] LogOnDTO dto)
         {

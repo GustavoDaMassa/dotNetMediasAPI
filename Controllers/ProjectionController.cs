@@ -36,7 +36,9 @@ namespace MediasAPI.Controllers
             return course.UserId.ToString() == userIdFromToken;
         }
 
-        /// Criar projeção
+        /// <summary>
+        /// Creates a new grade projection for a course.
+        /// </summary>
         [HttpPost("create")]
         public async Task<ActionResult<ProjectionDTO>> CreateProjection(long courseId, [FromBody] StringRequestDTO projectionName)
         {
@@ -47,7 +49,9 @@ namespace MediasAPI.Controllers
             return CreatedAtAction(nameof(ShowProjections), new { courseId = courseId }, dto);
         }
 
-        /// Listar projeções
+        /// <summary>
+        /// Lists all projections for a course.
+        /// </summary>
         [HttpGet("list")]
         public async Task<ActionResult<IEnumerable<ProjectionDTO>>> ShowProjections(long courseId)
         {
@@ -58,7 +62,9 @@ namespace MediasAPI.Controllers
             return Ok(dto);
         }
 
-        /// Atualizar nome da projeção
+        /// <summary>
+        /// Updates the name of a projection.
+        /// </summary>
         [HttpPatch("update/name/{id}")]
         public async Task<ActionResult<ProjectionDTO>> UpdateProjectionName(long courseId, long id, [FromBody] StringRequestDTO newProjectNameDto)
         {
@@ -69,7 +75,9 @@ namespace MediasAPI.Controllers
             return Ok(dto);
         }
 
-        /// Deletar projeção
+        /// <summary>
+        /// Deletes a specific projection.
+        /// </summary>
         [HttpDelete("delete/{id}")]
         public async Task<ActionResult<ProjectionDTO>> DeleteProjection(long courseId, long id)
         {
@@ -80,7 +88,9 @@ namespace MediasAPI.Controllers
             return Ok(dto);
         }
 
-        /// Deletar todas as projeções
+        /// <summary>
+        /// Deletes all projections for a course.
+        /// </summary>
         [HttpDelete("delete/all")]
         public async Task<IActionResult> DeleteAllProjections(long courseId)
         {
